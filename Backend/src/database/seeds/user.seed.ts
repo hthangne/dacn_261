@@ -1,10 +1,11 @@
+import { hashPassword } from '../../common/auth/password.js';
 import { AppDataSource } from '../data-source.js';
 import { User } from '../../modules/users/entities/user.entity.js';
 import { Parent } from '../../modules/users/entities/parent.entity.js';
 import { Doctor } from '../../modules/users/entities/doctor.entity.js';
 import { UserRole, UserStatus } from '../../modules/users/enums/user.enum.js';
 
-export async function seedUsers() {
+export async function seedUsers(password: string) {
   const userRepository = AppDataSource.getRepository(User);
   const parentRepository = AppDataSource.getRepository(Parent);
   const doctorRepository = AppDataSource.getRepository(Doctor);
@@ -15,7 +16,6 @@ export async function seedUsers() {
       fullName: 'Nguyen Van An',
       email: 'an.parent@gmail.com',
       phone: '0901234567',
-      passwordHash: 'hashed_password_123',
       role: UserRole.PARENT,
       status: UserStatus.ACTIVE,
     },
@@ -24,7 +24,6 @@ export async function seedUsers() {
       fullName: 'Tran Thi Binh',
       email: 'binh.parent@gmail.com',
       phone: '0902345678',
-      passwordHash: 'hashed_password_123',
       role: UserRole.PARENT,
       status: UserStatus.ACTIVE,
     },
@@ -33,7 +32,6 @@ export async function seedUsers() {
       fullName: 'Le Van Cuong',
       email: 'cuong.doctor@gmail.com',
       phone: '0903456789',
-      passwordHash: 'hashed_password_123',
       role: UserRole.DOCTOR,
       status: UserStatus.ACTIVE,
     },
@@ -42,7 +40,6 @@ export async function seedUsers() {
       fullName: 'Pham Thi Dung',
       email: 'dung.doctor@gmail.com',
       phone: '0904567890',
-      passwordHash: 'hashed_password_123',
       role: UserRole.DOCTOR,
       status: UserStatus.ACTIVE,
     },
@@ -51,13 +48,19 @@ export async function seedUsers() {
       fullName: 'Admin System',
       email: 'admin@gmail.com',
       phone: '0905678901',
-      passwordHash: 'hashed_password_123',
       role: UserRole.ADMIN,
       status: UserStatus.ACTIVE,
     },
   ];
 
-  await userRepository.save(users);
+  await userRepository.save(
+    await Promise.all(
+      users.map(async (user) => ({
+        ...user,
+        passwordHash: await hashPassword(password),
+      })),
+    ),
+  );
 
   const parents = [
     {

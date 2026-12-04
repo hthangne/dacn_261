@@ -2,10 +2,10 @@ import 'reflect-metadata';
 
 import { DataSource } from 'typeorm';
 import { config } from 'dotenv';
+import { ImplementTaskOne1796342400000 } from './migrations/1796342400000-ImplementTaskOne.js';
 
 import { Exercise } from '../modules/exercises/entities/exercise.entity.js';
 import { AuditLog } from '../modules/audit-logs/entities/audit-log.entity.js';
-import { Auth } from '../modules/auth/entities/auth.entity.js';
 import { ChildProfile } from '../modules/child-profiles/entities/child-profile.entity.js';
 import { Conversation } from '../modules/conversations/entities/conversation.entity.js';
 import { ConsultationMessage } from '../modules/consultation-messages/entities/consultation-message.entity.js';
@@ -38,7 +38,6 @@ export const AppDataSource = new DataSource({
 
   entities: [
     AuditLog,
-    Auth,
     ChildProfile,
     FootImage,
     ConsultationMessage,
@@ -60,7 +59,7 @@ export const AppDataSource = new DataSource({
     Doctor,
   ],
 
-  migrations: ['src/database/migrations/*.ts'],
+  migrations: [ImplementTaskOne1796342400000],
 
   synchronize: false,
 

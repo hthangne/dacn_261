@@ -19,8 +19,10 @@
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
-    "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
-    "seed": "tsx src/database/seeds/seed.ts"
+    "test:e2e": "pnpm run build && vitest run --config ./vitest.config.e2e.ts",
+    "seed": "pnpm run build && node dist/database/seeds/seed.js",
+    "db:migrate": "pnpm run build && typeorm migration:run -d dist/database/data-source.js",
+    "admin:create": "pnpm run build && node dist/database/bootstrap-admin.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
@@ -35,6 +37,7 @@
     "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.9",
     "ioredis": "^6.0.0",
+    "jose": "^6.2.19",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",

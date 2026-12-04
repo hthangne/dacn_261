@@ -6,7 +6,7 @@ export async function seedDailyLogs() {
 
   const dailyLogs = [
     {
-      date: new Date('2026-11-01'),
+      date: '2026-11-01',
       isCompleted: true,
       painLevel: 1,
       isCooperative: true,
@@ -17,7 +17,7 @@ export async function seedDailyLogs() {
       planId: 'aaaaaaaa-1111-4111-8111-111111111111',
     },
     {
-      date: new Date('2026-11-02'),
+      date: '2026-11-02',
       isCompleted: false,
       painLevel: 6,
       isCooperative: false,
@@ -30,7 +30,7 @@ export async function seedDailyLogs() {
       planId: 'aaaaaaaa-1111-4111-8111-111111111111',
     },
     {
-      date: new Date('2026-11-01'),
+      date: '2026-11-01',
       isCompleted: true,
       painLevel: 0,
       isCooperative: true,
