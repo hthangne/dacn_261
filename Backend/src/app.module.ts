@@ -14,8 +14,6 @@ import { ProgressReportsModule } from './modules/progress-reports/progress-repor
 import { ConservationModule } from './modules/conversations/conservation.module.js';
 import { AuditLogsModule } from './modules/audit-logs/audit-logs.module.js';
 
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
 import { ExerciseSessionsModule } from './modules/exercise-sessions/exercise-sessions.module.js';
 import { ExerciseLogsModule } from './modules/exercise-logs/exercise-logs.module.js';
 import { TreatmentPlanHistoryModule } from './modules/treatment-plan-history/treatment-plan-history.module.js';
@@ -23,9 +21,6 @@ import { ImageComparisonsModule } from './modules/image-comparisons/image-compar
 import { ConsultationMessagesModule } from './modules/consultation-messages/consultation-messages.module.js';
 import { APP_FILTER } from '@nestjs/core';
 import { GlobalExceptionFilter } from './common/filters/global-exception.filter.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
 @Module({
   imports: [
@@ -40,7 +35,7 @@ const __dirname = dirname(__filename);
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
         host: configService.get<string>('DB_HOST'),
-        port: configService.get<number>('DB_PORT'),
+        port: Number(configService.get<string>('DB_PORT') ?? 5436),
         username: configService.get<string>('DB_USERNAME'),
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_NAME'),

@@ -1,4 +1,6 @@
 import { PartialType } from '@nestjs/swagger';
-import { CreateDailyLogDto } from './create-daily-log.dto.js';
+import { DailyLogResultDto } from './create-daily-log.dto.js';
 
-export class UpdateDailyLogDto extends PartialType(CreateDailyLogDto) {}
+export class UpdateDailyLogDto extends PartialType(DailyLogResultDto, {
+  skipNullProperties: false,
+}) {}

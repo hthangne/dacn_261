@@ -34,7 +34,13 @@ export class PlanDetail {
   @Column({ type: 'uuid' })
   exerciseId: string;
 
-  @ManyToOne('Exercise', 'planDetails', { onDelete: 'SET NULL' })
-  @JoinColumn({ name: 'exerciseId' })
+  @ManyToOne('Exercise', 'planDetails', {
+    nullable: false,
+    onDelete: 'RESTRICT',
+  })
+  @JoinColumn({
+    name: 'exerciseId',
+    foreignKeyConstraintName: 'FK_plan_details_exercise',
+  })
   exercise: Relation<Exercise>;
 }
