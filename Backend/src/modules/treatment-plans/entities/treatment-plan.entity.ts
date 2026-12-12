@@ -23,10 +23,10 @@ export class TreatmentPlan {
   stage: string | null;
 
   @Column({ type: 'date' })
-  startDate: Date;
+  startDate: string;
 
   @Column({ type: 'date', nullable: true })
-  endDate: Date | null;
+  endDate: string | null;
 
   @Column({ type: 'enum', enum: PlanStatus, default: PlanStatus.ACTIVE })
   status: PlanStatus;

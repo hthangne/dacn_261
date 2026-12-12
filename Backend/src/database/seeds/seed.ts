@@ -1,65 +1,3 @@
-// import { AppDataSource } from '../data-source.js';
-// import { seedAuditLogs } from './audit-log.seed.js';
-// import { seedChildProfiles } from './child-profile.seed.js';
-// import { seedConsultationMessages } from './consultation-message.seed.js';
-// import { seedConversations } from './conversation.seed.js';
-// import { seedDailyLogs } from './daily-log.seed.js';
-// import { seedExerciseLogs } from './exercise-log.seed.js';
-// import { seedExerciseSessions } from './exercise-sessiom.seed.js';
-
-// import { seedExercises } from './exercise.seed.js';
-// import { seedFootImages } from './foot-image.seed.js';
-// import { seedHealthRecords } from './health-record.seed.js';
-// import { seedImageComparisons } from './image-comparison.seed.js';
-// import { seedPlanDetails } from './plan-detai.seed.js';
-// import { seedProgressReports } from './progress-report.seed.js';
-// import { seedScreeningAssessments } from './screening-assessment.seed.js';
-// import { seedTrainingSchedules } from './training-schedule.seed.js';
-// import { seedTreatmentPlanHistories } from './treatment-plan-history.seed.js';
-// import { seedTreatmentPlans } from './treatment-plan.seed.js';
-// import { seedUsers } from './user.seed.js';
-// // Import các seed khác tại đây
-
-// async function runSeed() {
-//   try {
-//     console.log('Starting database seeding...');
-
-//     await AppDataSource.initialize();
-
-//     console.log('Database connected successfully.');
-
-//     await seedExercises();
-//     await seedUsers();
-//     await seedAuditLogs();
-//     await seedChildProfiles();
-//     await seedConversations();
-//     await seedConsultationMessages();
-//     await seedTreatmentPlans();
-//     await seedDailyLogs();
-//     await seedHealthRecords();
-//     await seedFootImages();
-//     await seedScreeningAssessments();
-//     await seedPlanDetails();
-//     await seedTrainingSchedules();
-//     await seedExerciseSessions();
-//     await seedExerciseLogs();
-//     await seedTreatmentPlanHistories();
-//     await seedProgressReports();
-//     await seedImageComparisons();
-
-//     console.log('Database seeding completed successfully.');
-//   } catch (error) {
-//     console.error('Database seeding failed:', error);
-//     process.exitCode = 1;
-//   } finally {
-//     if (AppDataSource.isInitialized) {
-//       await AppDataSource.destroy();
-//     }
-//   }
-// }
-
-// runSeed();
-
 import { AppDataSource } from '../data-source.js';
 
 import { seedUsers } from './user.seed.js';
@@ -83,6 +21,15 @@ import { seedProgressReports } from './progress-report.seed.js';
 
 async function runSeed() {
   try {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Development seeds cannot run in production');
+    }
+    const password = process.env.SEED_USER_PASSWORD;
+    if (!password || password.length < 8 || password.length > 128) {
+      throw new Error(
+        'Set SEED_USER_PASSWORD to 8–128 characters before seeding',
+      );
+    }
     console.log('Starting database seeding...');
     await AppDataSource.initialize();
     console.log('✅ Database connected successfully.');
@@ -103,7 +50,7 @@ async function runSeed() {
     // ==========================================
 
     // --- Nhóm 1: Bảng Độc lập (Không chứa khóa ngoại) ---
-    await seedUsers();
+    await seedUsers(password);
     await seedExercises();
 
     // --- Nhóm 2: Bảng cấp 1 (Phụ thuộc User) ---

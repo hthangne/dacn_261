@@ -7,11 +7,13 @@ import {
   ManyToOne,
   OneToMany,
   JoinColumn,
+  Index,
 } from 'typeorm';
 import type { Relation } from 'typeorm';
 
 import { Gender, SeverityLevel } from '../enums/child.enum.js';
 
+import type { Doctor } from '../../users/entities/doctor.entity.js';
 import type { Parent } from '../../users/entities/parent.entity.js';
 import type { HealthRecord } from '../../health-records/entities/health-record.entity.js';
 import type { FootImage } from './foot-image.entity.js';
@@ -25,16 +27,16 @@ export class ChildProfile {
   fullName: string;
 
   @Column({ type: 'date' })
-  dob: Date;
+  dob: string;
 
   @Column({ type: 'enum', enum: Gender })
   gender: Gender;
 
   @Column({ type: 'float', nullable: true })
-  height: number;
+  height: number | null;
 
   @Column({ type: 'float', nullable: true })
-  weight: number;
+  weight: number | null;
 
   @Column({ type: 'text', nullable: true })
   familyMedicalHistory: string | null;
@@ -51,6 +53,17 @@ export class ChildProfile {
   @ManyToOne('Parent', 'children', { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'parentId' })
   parent: Relation<Parent>;
+
+  @Index('IDX_child_profiles_doctor')
+  @Column({ type: 'uuid', nullable: true })
+  doctorId: string | null;
+
+  @ManyToOne('Doctor', { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({
+    name: 'doctorId',
+    foreignKeyConstraintName: 'FK_child_profiles_assigned_doctor',
+  })
+  doctor: Relation<Doctor> | null;
 
   @OneToMany('HealthRecord', 'child')
   healthRecords: Relation<HealthRecord[]>;

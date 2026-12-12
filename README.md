@@ -4,11 +4,13 @@
 
 ## Yêu cầu hệ thống
 
-- **Node.js**: Phiên bản 18+ (Khuyên dùng bản LTS)
+- **Node.js**: Khuyên dùng Node.js 24 LTS
 - **pnpm**: Package manager chính của dự án
 - **Docker Desktop** hoặc **Docker Engine** (để chạy PostgreSQL local)
 
 ## Cài đặt dependencies
+
+Chạy các lệnh Backend từ thư mục `Backend`.
 
 ```bash
 pnpm install
@@ -18,7 +20,7 @@ pnpm install
 ```bash
 cp .env.example .env
 ```
-Điều chỉnh các biến kết nối Database và chuỗi bảo mật trong .env nếu cần. File .env chứa thông tin nhạy cảm nên không được commit.
+Thiết lập biến kết nối database và đặt `JWT_SECRET` (tạo bằng `openssl rand -hex 32`). File .env chứa thông tin nhạy cảm nên không được commit.
 
 ## Chạy PostgreSQL
 ```bash
@@ -27,6 +29,8 @@ docker compose -f docker-compose.dev.yml up -d
 PostgreSQL sẽ chạy qua Docker ở port 5436 (để tránh đụng port mặc định) cùng với cấu hình volume lưu trữ dữ liệu an toàn.
 
 ## Khởi tạo và nạp dữ liệu mẫu (Seeder)
+
+Cung cấp biến môi trường `SEED_USER_PASSWORD` trước khi chạy lệnh dưới đây trên database phát triển có thể làm mới. Với database hiện có, áp dụng migration theo [tài liệu API](Backend/API.md).
 ```bash
 pnpm seed
 ```
@@ -39,6 +43,8 @@ pnpm run start:dev
 Base API: http://localhost:8080/api
 
 Swagger Docs: http://localhost:8080/api/docs
+
+[Tài liệu API cho frontend](Backend/API.md)
 
 ## Kiểm tra chất lượng code
 ```bash
